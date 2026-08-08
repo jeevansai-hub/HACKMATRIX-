@@ -53,19 +53,19 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onRegisterClick 
           Explore the official technology domains of HackMatrix 1.0 and choose the track where your idea can make an impact.
         </p>
 
-        {/* 12-Column Desktop Architectural Track Selector */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Track Navigation List */}
-          <div className="lg:col-span-5 border-y border-white/10 divide-y divide-white/10 bg-surface-card/60 rounded-xl overflow-hidden">
+        {/* 12-Column Desktop Architectural Track Selector — Equal Height Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Left Column: Track Navigation List (Equal Height) */}
+          <div className="lg:col-span-5 h-full flex flex-col justify-between border border-white/10 divide-y divide-white/10 bg-surface-card/60 rounded-xl overflow-hidden">
             {DOMAINS.map((domain, idx) => {
               const isActive = activeIndex === idx;
               return (
-                <div key={domain.id} className="w-full">
+                <div key={domain.id} className="w-full flex-1 flex flex-col justify-center">
                   <button
                     onClick={() => setActiveIndex(idx)}
-                    className={`w-full py-5 px-5 text-left flex items-center justify-between transition-all duration-200 group ${
+                    className={`w-full h-full py-6 px-6 text-left flex items-center justify-between transition-all duration-200 group ${
                       isActive
-                        ? 'bg-white/[0.05] border-l-4 border-amber-400 pl-4'
+                        ? 'bg-white/[0.05] border-l-4 border-amber-400 pl-5'
                         : 'hover:bg-white/[0.02]'
                     }`}
                   >
@@ -118,9 +118,9 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onRegisterClick 
             })}
           </div>
 
-          {/* Right Column: Desktop Active Track Presentation Panel */}
-          <div className="hidden lg:block lg:col-span-7">
-            <div className="glass-panel p-10 rounded-2xl border border-white/10 relative overflow-hidden flex flex-col justify-between min-h-[440px] bg-gradient-to-b from-surface-card to-surface/90">
+          {/* Right Column: Desktop Active Track Presentation Panel (Equal Height) */}
+          <div className="hidden lg:flex lg:col-span-7 h-full">
+            <div className="glass-panel p-10 rounded-xl border border-white/10 relative overflow-hidden flex flex-col justify-between w-full h-full bg-gradient-to-b from-surface-card to-surface/90 min-h-[460px]">
               {/* Background Large Track Number Code */}
               <span className="absolute top-4 right-6 font-mono text-8xl font-black text-white/[0.04] select-none pointer-events-none">
                 TRACK_0{activeIndex + 1}
@@ -146,7 +146,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onRegisterClick 
               </div>
 
               {/* Active Panel Actions */}
-              <div className="pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 relative z-10 font-mono">
+              <div className="pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 relative z-10 font-mono mt-8">
                 <button
                   onClick={() => setSelectedModalDomain(activeDomain)}
                   className="inline-flex items-center gap-2 text-sm font-bold text-amber-400 hover:text-white transition-colors underline underline-offset-4"
