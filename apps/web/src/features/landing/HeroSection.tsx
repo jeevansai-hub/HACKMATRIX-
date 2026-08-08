@@ -3,7 +3,7 @@ import { ArrowRight, ChevronDown, Calendar, MapPin, Trophy, Users, ShieldCheck }
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { EventCountdown } from '../../components/ui/EventCountdown';
-import { MatrixCoreCanvas } from '../../components/canvas/MatrixCoreCanvas';
+import { LightRays } from '../../components/canvas/LightRays';
 import { SITE_CONFIG } from '../../config/site';
 
 interface HeroSectionProps {
@@ -13,12 +13,24 @@ interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center pt-8 pb-16 overflow-hidden bg-tech-grid">
-      {/* Background 3D Particle Canvas */}
-      <MatrixCoreCanvas />
+      {/* Background WebGL Light Rays Animation */}
+      <LightRays
+        raysOrigin="top-center"
+        raysColor="#38BDF8"
+        raysSpeed={1.3}
+        lightSpread={0.8}
+        rayLength={1.2}
+        followMouse={true}
+        mouseInfluence={0.4}
+        noiseAmount={0.05}
+        distortion={0.05}
+        pulsating={true}
+        fadeDistance={1.3}
+      />
 
       {/* Radial Glow Lighting Overlay */}
-      <div className="glow-ambient w-[600px] h-[600px] bg-brand-blue/15 -top-20 left-1/2 -translate-x-1/2" />
-      <div className="glow-ambient w-[400px] h-[400px] bg-brand-purple/10 top-1/3 -left-20" />
+      <div className="glow-ambient w-[600px] h-[600px] bg-brand-blue/15 -top-20 left-1/2 -translate-x-1/2 pointer-events-none" />
+      <div className="glow-ambient w-[400px] h-[400px] bg-brand-purple/10 top-1/3 -left-20 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         {/* Eyebrow Institutional Attribution */}
