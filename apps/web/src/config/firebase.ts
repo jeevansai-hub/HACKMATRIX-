@@ -24,3 +24,7 @@ export const auth = getAuth(app);
 export const analytics = typeof window !== 'undefined'
   ? isSupported().then((supported) => (supported ? getAnalytics(app) : null))
   : null;
+
+if (import.meta.env.DEV) {
+  console.log('🔥 [Firebase Connected]: Successfully initialized for project', firebaseConfig.projectId);
+}
