@@ -34,11 +34,11 @@ export const PrizeSection: React.FC<PrizeSectionProps> = ({ onRegisterClick }) =
               TOTAL PRIZE POOL
             </span>
 
-            <h3 className="text-5xl sm:text-7xl font-black text-gradient-gold tracking-tight mb-4">
+            <h3 className="text-5xl sm:text-7xl font-display font-bold text-gradient-gold tracking-tight mb-4">
               {SITE_CONFIG.prizePool}
             </h3>
 
-            <p className="text-base sm:text-lg text-gray-300 max-w-xl mx-auto mb-8 font-medium">
+            <p className="text-base sm:text-lg font-sans text-gray-300 max-w-xl mx-auto mb-8 font-medium">
               Exciting Cash Awards, Trophies, Certificates of Excellence, and IEEE CIS SBC Special Commendations for top performing teams.
             </p>
 
@@ -63,7 +63,7 @@ export const PrizeSection: React.FC<PrizeSectionProps> = ({ onRegisterClick }) =
                   )}
                 </div>
 
-                <h4 className="text-lg font-extrabold text-white mb-2 uppercase tracking-wide">
+                <h4 className="text-lg font-display font-bold text-white mb-2 uppercase tracking-wide">
                   {prize.title}
                 </h4>
 
@@ -71,7 +71,7 @@ export const PrizeSection: React.FC<PrizeSectionProps> = ({ onRegisterClick }) =
                   {prize.amount}
                 </span>
 
-                <p className="text-xs text-gray-400 leading-relaxed">
+                <p className="text-xs font-sans text-gray-400 leading-relaxed">
                   {prize.desc}
                 </p>
               </div>

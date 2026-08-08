@@ -43,15 +43,15 @@ export const AboutSection: React.FC = () => {
             <Card hoverEffect={false} className="p-8 sm:p-10 border-white/10 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-48 h-48 bg-brand-blue/10 rounded-full blur-3xl" />
               
-              <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4 leading-tight">
+              <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mb-4 leading-tight">
                 Empowering the Next Generation of Tech Innovators
               </h3>
 
-              <p className="text-gray-300 leading-relaxed mb-6">
+              <p className="text-gray-300 font-sans leading-relaxed mb-6">
                 HackMatrix 1.0 brings together passionate student developers, machine learning practitioners, cloud architects, hardware enthusiasts, and designers under one roof at the state-of-the-art <span className="text-cyan-300 font-semibold">{SITE_CONFIG.venue}</span>.
               </p>
 
-              <p className="text-gray-300 leading-relaxed mb-8">
+              <p className="text-gray-300 font-sans leading-relaxed mb-8">
                 Over 2 intense days, participants collaborate to ideate, architect, and deploy functioning software and hardware solutions. Whether you are passionate about artificial intelligence, defensive cybersecurity, cloud infrastructure, or robotics, HackMatrix provides the launchpad to turn your vision into reality.
               </p>
 
@@ -85,10 +85,10 @@ export const AboutSection: React.FC = () => {
                     {item.icon}
                   </div>
                   <div>
-                    <h4 className="text-base font-bold text-white mb-1">
+                    <h4 className="text-base font-display font-bold text-white mb-1">
                       {item.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                    <p className="text-xs sm:text-sm font-sans text-gray-400 leading-relaxed">
                       {item.desc}
                     </p>
                   </div>

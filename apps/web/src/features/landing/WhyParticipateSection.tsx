@@ -24,22 +24,22 @@ export const WhyParticipateSection: React.FC = () => {
 
               <div>
                 {/* Number Badge */}
-                <span className="text-4xl font-mono font-black text-white/20 group-hover:text-cyan-400/40 transition-colors block mb-2">
+                <span className="text-4xl font-mono font-bold text-white/20 group-hover:text-cyan-400/40 transition-colors block mb-2">
                   {pillar.number}
                 </span>
 
                 {/* Title */}
-                <h3 className="text-xl font-extrabold text-white tracking-wide uppercase mb-1">
+                <h3 className="text-xl font-display font-bold text-white tracking-wide uppercase mb-1">
                   {pillar.title}
                 </h3>
 
                 {/* Tagline */}
-                <p className="text-xs font-semibold text-cyan-400 mb-3 font-mono">
+                <p className="text-xs font-mono font-semibold text-cyan-400 mb-3">
                   {pillar.tagline}
                 </p>
 
                 {/* Description */}
-                <p className="text-xs text-gray-400 leading-relaxed">
+                <p className="text-xs font-sans text-gray-400 leading-relaxed">
                   {pillar.desc}
                 </p>
               </div>

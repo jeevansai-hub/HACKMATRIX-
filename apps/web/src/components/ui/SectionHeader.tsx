@@ -21,11 +21,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       <div className="mb-3">
         <Badge variant={badgeVariant}>{eyebrow}</Badge>
       </div>
-      <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight text-white">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-base sm:text-lg text-gray-400 leading-relaxed">
+        <p className="mt-4 text-base sm:text-lg font-sans text-gray-400 leading-relaxed">
           {subtitle}
         </p>
       )}

@@ -24,11 +24,11 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onRegisterClic
             REGISTRATIONS CLOSING SOON
           </span>
 
-          <h2 className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight mb-4">
+          <h2 className="text-4xl sm:text-6xl font-display font-bold text-white uppercase tracking-tight mb-4">
             READY TO BUILD?
           </h2>
 
-          <p className="text-base sm:text-xl text-gray-300 max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
+          <p className="text-base sm:text-xl font-sans text-gray-300 max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
             Bring your ideas. Build with your team. Solve real-world challenges. Make a lasting technological impact at HackMatrix 1.0.
           </p>
 

@@ -60,19 +60,19 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onRegisterClick 
                 </div>
 
                 {/* Domain Title */}
-                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">
+                <h3 className="text-2xl font-display font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">
                   {domain.title}
                 </h3>
 
                 {/* Short Description */}
-                <p className="text-sm text-gray-400 leading-relaxed mb-6">
+                <p className="text-sm font-sans text-gray-400 leading-relaxed mb-6">
                   {domain.shortDesc}
                 </p>
               </div>
 
               {/* Footer CTA */}
-              <div className="pt-4 border-t border-white/5 flex items-center justify-between">
-                <span className="text-xs font-mono text-cyan-400 font-semibold group-hover:underline">
+              <div className="pt-4 border-t border-white/5 flex items-center justify-between font-mono">
+                <span className="text-xs text-cyan-400 font-semibold group-hover:underline">
                   View Sample Ideas
                 </span>
                 <ArrowRight className="w-4 h-4 text-cyan-400 group-hover:translate-x-1 transition-transform" />
@@ -92,7 +92,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onRegisterClick 
           maxWidth="lg"
         >
           <div className="space-y-6">
-            <p className="text-gray-300 text-sm leading-relaxed">
+            <p className="text-gray-300 font-sans text-sm leading-relaxed">
               {selectedDomain.fullDesc}
             </p>
 
@@ -113,7 +113,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onRegisterClick 
                     <Badge variant="cyan" className="mt-0.5 flex-shrink-0">
                       #{index + 1}
                     </Badge>
-                    <span className="text-xs sm:text-sm text-gray-200 font-medium">
+                    <span className="text-xs sm:text-sm font-sans text-gray-200 font-medium">
                       {idea}
                     </span>
                   </div>

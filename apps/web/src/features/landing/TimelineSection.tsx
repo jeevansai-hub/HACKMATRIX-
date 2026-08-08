@@ -259,12 +259,12 @@ export const TimelineSection: React.FC = () => {
                           </div>
 
                           {/* Event Title */}
-                          <h4 className="text-lg font-bold text-white mb-2">
+                          <h4 className="text-lg font-display font-bold text-white mb-2">
                             {event.title}
                           </h4>
 
                           {/* Description */}
-                          <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                          <p className="text-xs sm:text-sm font-sans text-gray-400 leading-relaxed">
                             {event.desc}
                           </p>
                         </Card>

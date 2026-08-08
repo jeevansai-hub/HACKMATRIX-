@@ -21,8 +21,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Space Grotesk', 'Sora', 'Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        display: ['Instrument Sans', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'monospace'],
       },
       backgroundImage: {
         'brand-gradient': 'linear-gradient(135deg, #2563EB 0%, #7C3AED 50%, #D946EF 100%)',
