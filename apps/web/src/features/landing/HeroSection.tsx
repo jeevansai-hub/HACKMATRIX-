@@ -1,7 +1,7 @@
-import React from 'react';
 import { ArrowRight, ChevronDown, Calendar, MapPin, Trophy, Users, ShieldCheck } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
+import { EventCountdown } from '../../components/ui/EventCountdown';
 import { MatrixCoreCanvas } from '../../components/canvas/MatrixCoreCanvas';
 import { SITE_CONFIG } from '../../config/site';
 
@@ -56,7 +56,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => 
         </p>
 
         {/* Quick Event Snapshot Badges */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10 max-w-3xl mx-auto">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-6 max-w-3xl mx-auto">
           <div className="glass-panel px-4 py-2 rounded-xl flex items-center gap-2 border border-white/10">
             <Calendar className="w-4 h-4 text-cyan-400" />
             <span className="text-xs sm:text-sm font-semibold text-gray-200">{SITE_CONFIG.dates}</span>
@@ -77,6 +77,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => 
             <span className="text-xs sm:text-sm font-bold text-amber-300">{SITE_CONFIG.prizePool} PRIZE POOL</span>
           </div>
         </div>
+
+        {/* Real-time Timezone-Aware Event Countdown Timer */}
+        <EventCountdown />
 
         {/* Primary and Secondary CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-12">

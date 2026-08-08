@@ -23,6 +23,13 @@ export const SITE_CONFIG = {
   contactEmail: 'hackmatrix.viit@gmail.com',
 };
 
+export const EVENT_TIMINGS = {
+  EVENT_START: '2026-08-13T09:00:00+05:30',
+  DAY_ONE_END: '2026-08-13T15:00:00+05:30',
+  DAY_TWO_START: '2026-08-14T09:00:00+05:30',
+  EVENT_END: '2026-08-14T15:00:00+05:30',
+};
+
 export const QUICK_FACTS: QuickFact[] = [
   {
     label: 'EVENT DATES',
