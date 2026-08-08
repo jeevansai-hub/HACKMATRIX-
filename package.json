@@ -13,5 +13,8 @@
   },
   "devDependencies": {
     "prettier": "^3.2.5"
+  },
+  "dependencies": {
+    "firebase": "^12.17.1"
   }
 }
