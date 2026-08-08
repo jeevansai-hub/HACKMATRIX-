@@ -1,0 +1,17 @@
+{
+  "name": "hackmatrix-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "HackMatrix Platform — Monorepo MVP",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm --filter web lint",
+    "type-check": "pnpm --filter web type-check",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.2.5"
+  }
+}

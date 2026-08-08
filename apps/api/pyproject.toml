@@ -1,0 +1,20 @@
+[tool.poetry]
+name = "hackmatrix-api"
+version = "0.1.0"
+description = "HackMatrix 1.0 FastAPI Backend"
+authors = ["HackMatrix Team"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.110.0"
+uvicorn = {extras = ["standard"], version = "^0.29.0"}
+pydantic = "^2.6.4"
+pydantic-settings = "^2.2.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.1.1"
+httpx = "^0.27.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
