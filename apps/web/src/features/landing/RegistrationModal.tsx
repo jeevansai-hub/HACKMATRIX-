@@ -25,57 +25,57 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({ isOpen, on
       <div className="space-y-6">
         {/* Registration Event Spec Highlights */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div className="p-3 rounded-sm bg-stone border border-stone-border text-center">
-            <span className="text-[10px] font-mono text-graphite uppercase font-bold block">TEAM SIZE</span>
-            <span className="text-sm font-mono font-bold text-ink">{SITE_CONFIG.teamSize}</span>
+          <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-center">
+            <span className="text-[10px] font-mono text-gray-400 uppercase block">TEAM SIZE</span>
+            <span className="text-sm font-bold text-white">{SITE_CONFIG.teamSize}</span>
           </div>
 
-          <div className="p-3 rounded-sm bg-stone border border-stone-border text-center">
-            <span className="text-[10px] font-mono text-graphite uppercase font-bold block">ENTRY FEE</span>
-            <span className="text-sm font-mono font-bold text-signal-orange">{SITE_CONFIG.fee}</span>
+          <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-center">
+            <span className="text-[10px] font-mono text-gray-400 uppercase block">ENTRY FEE</span>
+            <span className="text-sm font-bold text-cyan-300">{SITE_CONFIG.fee}</span>
           </div>
 
-          <div className="p-3 rounded-sm bg-stone border border-stone-border text-center col-span-2 sm:col-span-1">
-            <span className="text-[10px] font-mono text-graphite uppercase font-bold block">DATES</span>
-            <span className="text-sm font-mono font-bold text-cobalt">{SITE_CONFIG.dates}</span>
+          <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-center col-span-2 sm:col-span-1">
+            <span className="text-[10px] font-mono text-gray-400 uppercase block">DATES</span>
+            <span className="text-sm font-bold text-purple-300">{SITE_CONFIG.dates}</span>
           </div>
         </div>
 
         {/* Step-by-Step Registration Instructions */}
         <div>
-          <h4 className="text-xs font-mono font-bold text-ink uppercase tracking-wider mb-3">
+          <h4 className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider mb-3">
             REGISTRATION STEPS:
           </h4>
-          <div className="space-y-2.5 text-xs sm:text-sm text-graphite font-sans">
+          <div className="space-y-2.5 text-xs sm:text-sm text-gray-300">
             <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-signal-orange flex-shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" />
               <span>Gather your team details (Team Name, Lead Contact, Member Details, Department, Year).</span>
             </div>
             <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-cobalt flex-shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5" />
               <span>Select your primary domain track (AI/ML, Cloud, Cybersecurity, Robotics, or Open Tech).</span>
             </div>
             <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-ink flex-shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
               <span>Complete the registration fee payment (₹400 per team) as instructed on the official form.</span>
             </div>
             <div className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-signal-orange flex-shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
               <span>Receive confirmation and report to Aryabhatta Centre for Computing, VIIT on 13th August.</span>
             </div>
           </div>
         </div>
 
         {/* Primary Action Button */}
-        <div className="pt-4 border-t border-stone-border flex flex-col sm:flex-row gap-3">
+        <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
           <Button
-            variant="gold"
+            variant="primary"
             size="lg"
             fullWidth
             onClick={handleProceedToForm}
             icon={<ExternalLink className="w-4 h-4" />}
           >
-            PROCEED TO OFFICIAL REGISTRATION FORM →
+            PROCEED TO OFFICIAL REGISTRATION FORM
           </Button>
           <Button variant="ghost" size="lg" onClick={onClose}>
             CANCEL

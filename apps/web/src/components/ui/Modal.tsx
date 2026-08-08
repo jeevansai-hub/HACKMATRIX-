@@ -47,29 +47,29 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-ink/75 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/80 backdrop-blur-md"
           />
 
           {/* Dialog */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 10 }}
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 10 }}
-            transition={{ duration: 0.2 }}
-            className={`relative w-full ${maxWidthStyles[maxWidth]} bg-bone border-2 border-ink rounded-sm p-6 sm:p-8 shadow-physical z-10 my-8`}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            transition={{ type: 'spring', duration: 0.3 }}
+            className={`relative w-full ${maxWidthStyles[maxWidth]} glass-panel rounded-2xl border border-white/15 p-6 shadow-2xl z-10 my-8`}
           >
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 text-ink hover:text-white p-1.5 rounded-sm bg-stone hover:bg-signal-orange border border-stone-border hover:border-ink transition-colors"
+              className="absolute top-4 right-4 text-gray-400 hover:text-white p-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Header */}
-            <div className="mb-6 pr-8 border-b border-stone-border pb-4">
-              <h3 className="text-2xl font-display font-extrabold tracking-tight text-ink">{title}</h3>
-              {subtitle && <p className="text-xs font-mono text-graphite mt-1">{subtitle}</p>}
+            <div className="mb-5 pr-8">
+              <h3 className="text-xl font-bold tracking-tight text-white">{title}</h3>
+              {subtitle && <p className="text-sm text-cyan-400 mt-1">{subtitle}</p>}
             </div>
 
             {/* Content */}

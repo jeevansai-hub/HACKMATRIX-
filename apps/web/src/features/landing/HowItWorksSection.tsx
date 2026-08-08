@@ -4,35 +4,33 @@ import { HOW_IT_WORKS } from '../../config/site';
 
 export const HowItWorksSection: React.FC = () => {
   return (
-    <section className="py-20 bg-bone relative border-b border-stone-border">
+    <section className="py-20 bg-surface/30 relative border-t border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="04 // PROCESS FLOW"
+          eyebrow="PARTICIPANT JOURNEY"
           title="How HackMatrix Works"
           subtitle="From registration to presentation, here is your 6-step journey at HackMatrix 1.0."
-          badgeVariant="orange"
+          badgeVariant="blue"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative">
           {HOW_IT_WORKS.map((step) => (
             <div
               key={step.step}
-              className="editorial-card editorial-card-hover p-6 rounded-sm border-stone-border"
+              className="glass-panel rounded-2xl p-6 border border-white/10 relative hover:border-brand-blue/40 transition-all duration-300"
             >
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-stone-border">
-                <span className="text-3xl font-mono font-black text-signal-orange">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-3xl font-mono font-black text-brand-cyan">
                   {step.step}
                 </span>
-                <span className="text-[10px] font-mono text-graphite uppercase font-bold">
-                  PHASE //{step.step}
-                </span>
+                <div className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
               </div>
 
-              <h3 className="text-xl font-display font-extrabold text-ink mb-2 uppercase">
+              <h3 className="text-xl font-bold text-white mb-2">
                 {step.title}
               </h3>
 
-              <p className="text-xs sm:text-sm text-graphite leading-relaxed font-sans">
+              <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
                 {step.desc}
               </p>
             </div>

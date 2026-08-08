@@ -11,73 +11,73 @@ export const CoordinatorsSection: React.FC = () => {
   const [contactModalOpen, setContactModalOpen] = useState(false);
 
   return (
-    <section id="coordinators" className="py-20 sm:py-28 relative bg-bone border-b border-stone-border">
+    <section id="coordinators" className="py-20 sm:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="09 // EVENT COORDINATORS"
+          eyebrow="EVENT COORDINATORS"
           title="Faculty & Student Leadership"
           subtitle="Meet the organizing team behind HackMatrix 1.0."
-          badgeVariant="orange"
+          badgeVariant="purple"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12">
           {/* Faculty Coordinators Panel */}
-          <Card hoverEffect={false} className="p-8 border-stone-border bg-stone">
-            <div className="flex items-center gap-3 mb-6 pb-3 border-b border-stone-border">
-              <div className="p-2.5 rounded-sm bg-ink text-bone">
-                <UserCheck className="w-5 h-5" />
+          <Card hoverEffect={false} className="p-8 border-white/10">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-400">
+                <UserCheck className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-xl font-display font-extrabold text-ink uppercase">Faculty Coordinators</h3>
-                <span className="text-xs text-graphite font-mono">Department of AI & DS, VIIT</span>
+                <h3 className="text-xl font-bold text-white">Faculty Coordinators</h3>
+                <span className="text-xs text-gray-400 font-mono">Department of AI & DS, VIIT</span>
               </div>
             </div>
 
             <div className="space-y-4">
               {FACULTY_COORDINATORS.map((faculty, idx) => (
-                <div key={idx} className="p-4 rounded-sm bg-bone border border-stone-border flex items-center justify-between">
+                <div key={idx} className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
                   <div>
-                    <h4 className="text-base font-bold text-ink">{faculty.name}</h4>
-                    <span className="text-xs text-cobalt font-mono">{faculty.dept}</span>
+                    <h4 className="text-base font-bold text-white">{faculty.name}</h4>
+                    <span className="text-xs text-cyan-400 font-mono">{faculty.dept}</span>
                   </div>
-                  <Badge variant="orange">{faculty.role}</Badge>
+                  <Badge variant="purple">{faculty.role}</Badge>
                 </div>
               ))}
             </div>
           </Card>
 
           {/* Student Lead Coordinators Panel */}
-          <Card hoverEffect={false} className="p-8 border-stone-border bg-stone">
-            <div className="flex items-center gap-3 mb-6 pb-3 border-b border-stone-border">
-              <div className="p-2.5 rounded-sm bg-signal-orange text-ink">
-                <Users className="w-5 h-5" />
+          <Card hoverEffect={false} className="p-8 border-white/10">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400">
+                <Users className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-xl font-display font-extrabold text-ink uppercase">Student Lead Coordinators</h3>
-                <span className="text-xs text-graphite font-mono">Matrix Club & IEEE CIS SBC</span>
+                <h3 className="text-xl font-bold text-white">Student Lead Coordinators</h3>
+                <span className="text-xs text-gray-400 font-mono">Matrix Club & IEEE CIS SBC</span>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {STUDENT_COORDINATORS.map((student, idx) => (
-                <div key={idx} className="p-3.5 rounded-sm bg-bone border border-stone-border">
-                  <h4 className="text-sm font-bold text-ink mb-0.5">{student.name}</h4>
-                  <span className="text-xs text-graphite font-mono block">{student.role}</span>
+                <div key={idx} className="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                  <h4 className="text-sm font-bold text-white mb-0.5">{student.name}</h4>
+                  <span className="text-xs text-gray-400 font-mono block">{student.role}</span>
                 </div>
               ))}
             </div>
           </Card>
         </div>
 
-        {/* Contact Modal Trigger */}
+        {/* Contact Modal Trigger Banner */}
         <div className="max-w-2xl mx-auto text-center">
           <Button
             variant="secondary"
             size="lg"
             onClick={() => setContactModalOpen(true)}
-            icon={<MessageSquare className="w-5 h-5 text-signal-orange" />}
+            icon={<MessageSquare className="w-5 h-5 text-cyan-400" />}
           >
-            CONTACT EVENT COORDINATORS →
+            CONTACT EVENT COORDINATORS
           </Button>
         </div>
       </div>
@@ -91,29 +91,29 @@ export const CoordinatorsSection: React.FC = () => {
         maxWidth="lg"
       >
         <div className="space-y-6">
-          <div className="p-4 rounded-sm bg-stone border border-stone-border flex items-center gap-3">
-            <Mail className="w-5 h-5 text-signal-orange flex-shrink-0" />
+          <div className="p-4 rounded-xl bg-brand-blue/10 border border-brand-blue/30 flex items-center gap-3">
+            <Mail className="w-5 h-5 text-cyan-400 flex-shrink-0" />
             <div>
-              <span className="text-xs text-graphite font-mono uppercase block">Official Email</span>
-              <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-sm font-mono font-bold text-ink hover:underline">
+              <span className="text-xs text-gray-400 font-mono uppercase block">Official Email</span>
+              <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-sm font-bold text-white hover:underline">
                 {SITE_CONFIG.contactEmail}
               </a>
             </div>
           </div>
 
           <div>
-            <h4 className="text-xs font-mono font-bold text-ink uppercase tracking-wider mb-3">
+            <h4 className="text-sm font-bold text-white uppercase tracking-wider font-mono mb-3">
               Student Lead Contacts:
             </h4>
             <div className="space-y-2">
               {STUDENT_COORDINATORS.map((coordinator, idx) => (
-                <div key={idx} className="p-3 rounded-sm bg-stone border border-stone-border flex items-center justify-between">
+                <div key={idx} className="p-3 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between">
                   <div>
-                    <span className="text-sm font-bold text-ink block">{coordinator.name}</span>
-                    <span className="text-xs text-graphite font-mono">{coordinator.role}</span>
+                    <span className="text-sm font-bold text-white block">{coordinator.name}</span>
+                    <span className="text-xs text-gray-400 font-mono">{coordinator.role}</span>
                   </div>
-                  <Badge variant="orange" icon={<Phone className="w-3 h-3" />}>
-                    VIIT Lead
+                  <Badge variant="cyan" icon={<Phone className="w-3 h-3" />}>
+                    VIIT Student Lead
                   </Badge>
                 </div>
               ))}

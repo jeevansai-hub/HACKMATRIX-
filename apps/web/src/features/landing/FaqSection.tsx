@@ -5,13 +5,13 @@ import { FAQS } from '../../config/site';
 
 export const FaqSection: React.FC = () => {
   return (
-    <section id="faq" className="py-20 sm:py-28 relative bg-bone border-b border-stone-border">
+    <section id="faq" className="py-20 sm:py-28 relative bg-surface/30 border-t border-white/5">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="10 // FREQUENTLY ASKED QUESTIONS"
+          eyebrow="FREQUENTLY ASKED QUESTIONS"
           title="Got Questions? We Have Answers."
           subtitle="Everything you need to know about HackMatrix 1.0 participation, venue, rules, and prizes."
-          badgeVariant="orange"
+          badgeVariant="cyan"
         />
 
         <Accordion items={FAQS} />
