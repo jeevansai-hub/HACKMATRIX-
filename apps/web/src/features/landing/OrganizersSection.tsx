@@ -6,21 +6,21 @@ import { ORGANIZERS } from '../../config/site';
 import { Building2, Cpu, Users, GraduationCap } from 'lucide-react';
 
 const iconMap: Record<number, React.ReactNode> = {
-  0: <Building2 className="w-8 h-8 text-blue-400" />,
-  1: <Cpu className="w-8 h-8 text-purple-400" />,
-  2: <Users className="w-8 h-8 text-cyan-400" />,
-  3: <GraduationCap className="w-8 h-8 text-emerald-400" />,
+  0: <Building2 className="w-7 h-7 text-ink" />,
+  1: <Cpu className="w-7 h-7 text-cobalt" />,
+  2: <Users className="w-7 h-7 text-signal-orange" />,
+  3: <GraduationCap className="w-7 h-7 text-ink" />,
 };
 
 export const OrganizersSection: React.FC = () => {
   return (
-    <section className="py-20 bg-surface/30 relative border-t border-white/5">
+    <section className="py-20 bg-stone/40 relative border-b border-stone-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="ORGANIZERS & ASSOCIATIONS"
+          eyebrow="08 // ORGANIZERS & ASSOCIATIONS"
           title="Institutional Leadership"
           subtitle="Organized by VIIT Department of AI & Data Science in association with Matrix Club and IEEE CIS SBC."
-          badgeVariant="blue"
+          badgeVariant="orange"
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
@@ -29,25 +29,25 @@ export const OrganizersSection: React.FC = () => {
               key={index}
               hoverEffect={true}
               glow={org.isPrimary}
-              className="p-8 border-white/10 flex flex-col justify-between"
+              className="p-8 border-stone-border bg-stone flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="p-3 rounded-2xl bg-white/5">
+                  <div className="p-3 rounded-sm bg-bone border border-stone-border">
                     {iconMap[index]}
                   </div>
-                  {org.badge && <Badge variant="gold">{org.badge}</Badge>}
+                  {org.badge && <Badge variant="orange">{org.badge}</Badge>}
                 </div>
 
-                <span className="text-[10px] font-mono tracking-widest text-cyan-400 uppercase font-bold block mb-1">
+                <span className="text-[10px] font-mono tracking-widest text-cobalt uppercase font-bold block mb-1">
                   {org.role}
                 </span>
 
-                <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
+                <h3 className="text-xl sm:text-2xl font-display font-extrabold text-ink mb-3 uppercase">
                   {org.name}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                <p className="text-xs sm:text-sm text-graphite leading-relaxed font-sans">
                   {org.desc}
                 </p>
               </div>

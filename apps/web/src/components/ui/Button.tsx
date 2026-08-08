@@ -17,20 +17,20 @@ export const Button: React.FC<ButtonProps> = ({
   className = '',
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-blue disabled:opacity-50 disabled:cursor-not-allowed select-none';
+  const baseStyles = 'inline-flex items-center justify-center font-mono text-xs sm:text-sm font-bold uppercase tracking-wider rounded-sm transition-all duration-200 focus:outline-none select-none cursor-pointer border';
   
   const sizeStyles = {
-    sm: 'px-3.5 py-1.5 text-xs gap-1.5',
-    md: 'px-5 py-2.5 text-sm gap-2',
-    lg: 'px-7 py-3.5 text-base gap-2.5 font-semibold',
+    sm: 'px-3.5 py-1.5 gap-1.5 text-xs',
+    md: 'px-5 py-2.5 gap-2',
+    lg: 'px-7 py-3.5 gap-2.5 text-sm sm:text-base font-extrabold',
   };
 
   const variantStyles = {
-    primary: 'bg-brand-gradient hover:bg-brand-gradient-hover text-white shadow-lg shadow-brand-blue/25 hover:shadow-brand-blue/40 border border-white/10 hover:scale-[1.02] active:scale-[0.98]',
-    secondary: 'bg-surface-card hover:bg-surface-hover text-gray-200 border border-white/10 hover:border-brand-cyan/40 hover:text-white shadow-md hover:scale-[1.02] active:scale-[0.98]',
-    outline: 'bg-transparent text-brand-cyan border border-brand-cyan/40 hover:bg-brand-cyan/10 hover:border-brand-cyan hover:scale-[1.02] active:scale-[0.98]',
-    gold: 'bg-gold-gradient text-black font-bold shadow-lg shadow-brand-gold/30 hover:shadow-brand-gold/50 border border-amber-300/30 hover:scale-[1.02] active:scale-[0.98]',
-    ghost: 'bg-transparent text-gray-400 hover:text-white hover:bg-white/5',
+    primary: 'bg-ink text-bone border-ink shadow-physical hover:bg-signal-orange hover:text-ink hover:border-ink hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 active:shadow-none',
+    secondary: 'bg-stone text-ink border-stone-border shadow-physical-sm hover:bg-bone hover:border-ink hover:text-ink hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 active:shadow-none',
+    outline: 'bg-transparent text-ink border-ink hover:bg-ink hover:text-bone active:bg-ink',
+    gold: 'bg-signal-orange text-ink border-ink shadow-physical font-black hover:bg-white hover:text-ink hover:-translate-x-0.5 hover:-translate-y-0.5',
+    ghost: 'bg-transparent text-graphite border-transparent hover:text-ink hover:bg-stone/50',
   };
 
   const widthStyle = fullWidth ? 'w-full' : '';
@@ -41,7 +41,7 @@ export const Button: React.FC<ButtonProps> = ({
       {...props}
     >
       <span>{children}</span>
-      {icon && <span className="transition-transform duration-300 group-hover:translate-x-1">{icon}</span>}
+      {icon && <span className="transition-transform duration-200 group-hover:translate-x-1">{icon}</span>}
     </button>
   );
 };

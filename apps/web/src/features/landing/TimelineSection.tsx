@@ -44,16 +44,16 @@ const categoryStyleMap: Record<
   ScheduleCategory,
   { bg: string; text: string; border: string }
 > = {
-  registration: { bg: 'bg-blue-500/15', text: 'text-cyan-300', border: 'border-blue-500/30' },
-  checkin: { bg: 'bg-blue-500/15', text: 'text-cyan-300', border: 'border-blue-500/30' },
-  opening: { bg: 'bg-cyan-500/15', text: 'text-cyan-300', border: 'border-cyan-500/30' },
-  hacking: { bg: 'bg-purple-500/15', text: 'text-purple-300', border: 'border-purple-500/30' },
-  break: { bg: 'bg-slate-500/15', text: 'text-slate-300', border: 'border-slate-500/30' },
-  mentorship: { bg: 'bg-pink-500/15', text: 'text-pink-300', border: 'border-pink-500/30' },
-  submission: { bg: 'bg-blue-500/15', text: 'text-cyan-300', border: 'border-blue-500/30' },
-  presentation: { bg: 'bg-amber-500/15', text: 'text-amber-300', border: 'border-amber-500/30' },
-  judging: { bg: 'bg-amber-500/15', text: 'text-amber-300', border: 'border-amber-500/30' },
-  closing: { bg: 'bg-amber-500/15', text: 'text-amber-300', border: 'border-amber-500/30' },
+  registration: { bg: 'bg-stone', text: 'text-ink', border: 'border-stone-border' },
+  checkin: { bg: 'bg-stone', text: 'text-ink', border: 'border-stone-border' },
+  opening: { bg: 'bg-cobalt/10', text: 'text-cobalt', border: 'border-cobalt/30' },
+  hacking: { bg: 'bg-ink text-bone', text: 'text-bone', border: 'border-ink' },
+  break: { bg: 'bg-stone', text: 'text-graphite', border: 'border-stone-border' },
+  mentorship: { bg: 'bg-signal-orange/10', text: 'text-signal-orange', border: 'border-signal-orange/30' },
+  submission: { bg: 'bg-cobalt/10', text: 'text-cobalt', border: 'border-cobalt/30' },
+  presentation: { bg: 'bg-signal-orange/10', text: 'text-signal-orange', border: 'border-signal-orange/30' },
+  judging: { bg: 'bg-ink text-bone', text: 'text-bone', border: 'border-ink' },
+  closing: { bg: 'bg-signal-orange text-ink', text: 'text-ink', border: 'border-ink' },
 };
 
 export const TimelineSection: React.FC = () => {
@@ -77,26 +77,23 @@ export const TimelineSection: React.FC = () => {
   };
 
   return (
-    <section id="timeline" className="py-20 sm:py-28 relative overflow-hidden bg-tech-grid">
-      {/* Subtle Background Glow */}
-      <div className="glow-ambient w-[500px] h-[500px] bg-brand-purple/10 top-1/3 left-1/2 -translate-x-1/2" />
-
+    <section id="timeline" className="py-20 sm:py-28 relative bg-stone/40 border-b border-stone-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
-          eyebrow="THE HACKMATRIX JOURNEY"
+          eyebrow="05 // THE HACKMATRIX JOURNEY"
           title="Two Days. One Mission."
           subtitle="From the first check-in to the final presentation, experience two days of building, collaboration, mentorship and competition at HackMatrix 1.0."
-          badgeVariant="purple"
+          badgeVariant="orange"
         />
 
-        {/* Sub-info banner */}
-        <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-cyan-400 mb-12">
-          <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5" />
+        {/* Sub-info metadata */}
+        <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-ink mb-12">
+          <span className="px-3 py-1 bg-stone rounded-sm border border-stone-border flex items-center gap-1.5 font-bold">
+            <Calendar className="w-3.5 h-3.5 text-signal-orange" />
             13–14 AUGUST 2026
           </span>
-          <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5" />
+          <span className="px-3 py-1 bg-stone rounded-sm border border-stone-border flex items-center gap-1.5 font-bold">
+            <Clock className="w-3.5 h-3.5 text-cobalt" />
             08:30 AM ONWARDS
           </span>
         </div>
@@ -109,33 +106,33 @@ export const TimelineSection: React.FC = () => {
               <button
                 key={dayData.dayNumber}
                 onClick={() => setActiveDayIndex(index)}
-                className={`p-5 rounded-2xl text-left transition-all duration-300 relative overflow-hidden border ${
+                className={`p-5 rounded-sm text-left transition-all duration-200 relative overflow-hidden border ${
                   isActive
-                    ? 'bg-gradient-to-r from-brand-blue/20 via-brand-purple/20 to-brand-magenta/20 border-brand-cyan/50 shadow-xl shadow-brand-blue/20 scale-[1.02]'
-                    : 'glass-panel border-white/10 hover:border-white/20 text-gray-400 hover:text-white'
+                    ? 'bg-ink text-bone border-ink shadow-physical scale-[1.02]'
+                    : 'bg-stone border-stone-border text-graphite hover:text-ink hover:bg-bone'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-3xl font-mono font-black text-cyan-400">
+                  <span className={`text-3xl font-mono font-black ${isActive ? 'text-signal-orange' : 'text-ink'}`}>
                     {dayData.dayNumber}
                   </span>
                   {isActive && (
-                    <Badge variant="cyan" icon={<Sparkles className="w-3 h-3" />}>
-                      ACTIVE DAY
+                    <Badge variant="orange" icon={<Sparkles className="w-3 h-3" />}>
+                      ACTIVE PROGRAM
                     </Badge>
                   )}
                 </div>
 
-                <h3 className="text-lg font-extrabold text-white tracking-wide uppercase">
+                <h3 className="text-lg font-display font-extrabold tracking-wide uppercase">
                   {dayData.dayTitle}
                 </h3>
-                <span className="text-xs font-mono text-gray-400 block mt-0.5">
+                <span className="text-xs font-mono opacity-70 block mt-0.5">
                   {dayData.dateStr}
                 </span>
 
                 {!dayData.isConfirmed && (
-                  <span className="inline-block mt-2 text-[10px] font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30">
-                    Proposed Schedule
+                  <span className="inline-block mt-2 text-[10px] font-mono text-signal-orange bg-signal-orange/10 px-2 py-0.5 rounded-none border border-signal-orange/30">
+                    Proposed Program
                   </span>
                 )}
               </button>
@@ -147,29 +144,29 @@ export const TimelineSection: React.FC = () => {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeDay.dayNumber}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.3 }}
             className="relative"
           >
             {/* Day Title Header */}
             <div className="text-center mb-12">
-              <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-ink uppercase tracking-tight">
                 {activeDay.fullDate}
               </h3>
-              <p className="text-xs sm:text-sm text-gray-400 font-mono mt-1">
+              <p className="text-xs font-mono text-graphite uppercase mt-1">
                 Official Hackathon Operations • VIIT Duvvada
               </p>
             </div>
 
-            {/* Timeline Container */}
+            {/* Timeline Program Container */}
             <div className="relative max-w-4xl mx-auto">
-              {/* Central Vertical Gradient Line (Desktop) */}
-              <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-gradient-to-b from-brand-blue via-brand-purple to-brand-magenta opacity-60 hidden sm:block" />
+              {/* Central Vertical Line (Desktop) */}
+              <div className="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-stone-border hidden sm:block" />
 
               {/* Single Line (Mobile) */}
-              <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-brand-blue to-brand-magenta opacity-60 sm:hidden" />
+              <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-stone-border sm:hidden" />
 
               {/* Event Cards List */}
               <div className="space-y-8 relative">
@@ -181,32 +178,32 @@ export const TimelineSection: React.FC = () => {
                   return (
                     <motion.div
                       key={event.id}
-                      initial={{ opacity: 0, y: 30 }}
+                      initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: idx * 0.08 }}
+                      transition={{ duration: 0.3, delay: idx * 0.05 }}
                       className={`relative flex flex-col sm:flex-row items-start ${
                         isEven ? 'sm:flex-row-reverse' : ''
                       }`}
                     >
-                      {/* Timeline Node Marker */}
+                      {/* Architectural Node Marker */}
                       <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 top-6 z-20 flex items-center justify-center">
                         <div
-                          className={`w-8 h-8 rounded-full border-2 bg-background flex items-center justify-center shadow-lg transition-transform ${
+                          className={`w-7 h-7 rounded-sm border-2 bg-bone flex items-center justify-center transition-transform ${
                             status === 'LIVE'
-                              ? 'border-emerald-400 shadow-emerald-500/50 scale-125 animate-pulse'
+                              ? 'border-signal-orange bg-signal-orange text-ink shadow-physical-orange scale-110'
                               : status === 'COMPLETED'
-                              ? 'border-cyan-400 shadow-cyan-500/30'
-                              : 'border-brand-purple/60'
+                              ? 'border-ink bg-ink text-bone'
+                              : 'border-stone-border text-graphite'
                           }`}
                         >
                           <div
-                            className={`w-2.5 h-2.5 rounded-full ${
+                            className={`w-2 h-2 rounded-none ${
                               status === 'LIVE'
-                                ? 'bg-emerald-400'
+                                ? 'bg-ink'
                                 : status === 'COMPLETED'
-                                ? 'bg-cyan-400'
-                                : 'bg-brand-purple'
+                                ? 'bg-bone'
+                                : 'bg-stone-border'
                             }`}
                           />
                         </div>
@@ -217,20 +214,18 @@ export const TimelineSection: React.FC = () => {
                         <Card
                           hoverEffect={true}
                           glow={status === 'LIVE'}
-                          className={`p-6 border-white/10 ${
-                            status === 'LIVE' ? 'border-emerald-500/40 bg-emerald-500/5' : ''
+                          className={`p-6 border-stone-border ${
+                            status === 'LIVE' ? 'border-signal-orange border-2' : ''
                           }`}
                         >
                           {/* Event Header */}
-                          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-stone-border">
                             <div className="flex items-center gap-2">
-                              <span
-                                className={`p-1.5 rounded-lg ${catStyle.bg} ${catStyle.text}`}
-                              >
+                              <span className={`p-1.5 rounded-sm ${catStyle.bg} ${catStyle.text}`}>
                                 {iconMap[event.icon]}
                               </span>
                               <span
-                                className={`text-[10px] font-mono font-bold tracking-wider uppercase px-2 py-0.5 rounded border ${catStyle.bg} ${catStyle.text} ${catStyle.border}`}
+                                className={`text-[10px] font-mono font-bold tracking-wider uppercase px-2 py-0.5 rounded-none border ${catStyle.bg} ${catStyle.text} ${catStyle.border}`}
                               >
                                 {event.categoryLabel}
                               </span>
@@ -238,33 +233,33 @@ export const TimelineSection: React.FC = () => {
 
                             {/* Status Badge */}
                             {status === 'LIVE' ? (
-                              <Badge variant="green" icon={<Radio className="w-3 h-3 text-emerald-400" />}>
+                              <Badge variant="orange" icon={<Radio className="w-3 h-3 text-signal-orange" />}>
                                 LIVE NOW
                               </Badge>
                             ) : status === 'COMPLETED' ? (
-                              <Badge variant="cyan" icon={<CheckCircle2 className="w-3 h-3 text-cyan-400" />}>
+                              <Badge variant="purple" icon={<CheckCircle2 className="w-3 h-3 text-bone" />}>
                                 COMPLETED
                               </Badge>
                             ) : (
-                              <span className="text-[10px] font-mono text-gray-400 uppercase">
+                              <span className="text-[10px] font-mono text-graphite uppercase font-bold">
                                 UPCOMING
                               </span>
                             )}
                           </div>
 
                           {/* Time */}
-                          <div className="flex items-center gap-1.5 text-xs font-mono text-cyan-300 font-bold mb-2">
+                          <div className="flex items-center gap-1.5 text-xs font-mono text-signal-orange font-bold mb-2">
                             <Clock className="w-3.5 h-3.5" />
                             <span>{event.time}</span>
                           </div>
 
                           {/* Event Title */}
-                          <h4 className="text-lg font-bold text-white mb-2">
+                          <h4 className="text-lg font-display font-extrabold text-ink mb-2 uppercase">
                             {event.title}
                           </h4>
 
                           {/* Description */}
-                          <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                          <p className="text-xs sm:text-sm text-graphite leading-relaxed font-sans">
                             {event.desc}
                           </p>
                         </Card>
@@ -277,19 +272,19 @@ export const TimelineSection: React.FC = () => {
 
             {/* Day 1 Completion Transition Banner */}
             {activeDay.dayNumber === '01' && (
-              <div className="mt-16 max-w-2xl mx-auto p-8 rounded-2xl glass-panel text-center border-brand-purple/40 bg-gradient-to-r from-brand-blue/10 via-brand-purple/10 to-brand-magenta/10">
+              <div className="mt-16 max-w-2xl mx-auto p-8 rounded-sm bg-stone border-2 border-ink shadow-physical text-center">
                 <Badge variant="purple" className="mb-3">
                   DAY 01 COMPLETE
                 </Badge>
-                <h4 className="text-2xl font-black text-white uppercase tracking-tight mb-2">
+                <h4 className="text-2xl font-display font-black text-ink uppercase tracking-tight mb-2">
                   THE BUILD HAS BEGUN.
                 </h4>
-                <p className="text-sm text-gray-300 mb-6 font-medium">
-                  Tomorrow: <span className="text-cyan-300">REFINE</span> → <span className="text-purple-300">SUBMIT</span> → <span className="text-pink-300">PRESENT</span> → <span className="text-amber-300">COMPETE</span>
+                <p className="text-sm text-graphite mb-6 font-mono">
+                  Tomorrow: <span className="text-ink font-bold">REFINE</span> → <span className="text-signal-orange font-bold">SUBMIT</span> → <span className="text-cobalt font-bold">PRESENT</span> → <span className="text-ink font-bold">COMPETE</span>
                 </p>
                 <button
                   onClick={() => setActiveDayIndex(1)}
-                  className="inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-mono font-bold text-signal-orange hover:underline uppercase"
                 >
                   <span>VIEW DAY 02 SCHEDULE</span>
                   <ArrowRight className="w-4 h-4" />

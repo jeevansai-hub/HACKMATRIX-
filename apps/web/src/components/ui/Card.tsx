@@ -5,6 +5,7 @@ interface CardProps {
   className?: string;
   hoverEffect?: boolean;
   glow?: boolean;
+  dark?: boolean;
   onClick?: () => void;
 }
 
@@ -13,20 +14,22 @@ export const Card: React.FC<CardProps> = ({
   className = '',
   hoverEffect = true,
   glow = false,
+  dark = false,
   onClick,
 }) => {
   return (
     <div
       onClick={onClick}
-      className={`glass-panel rounded-2xl p-6 relative overflow-hidden ${
-        hoverEffect ? 'glass-panel-hover cursor-pointer' : ''
+      className={`rounded-sm p-6 relative overflow-hidden transition-all duration-200 ${
+        dark
+          ? 'bg-ink text-bone border border-white/10 shadow-physical'
+          : 'editorial-card'
       } ${
-        glow ? 'border-brand-cyan/40 shadow-lg shadow-brand-blue/15' : ''
+        hoverEffect ? 'editorial-card-hover cursor-pointer' : ''
+      } ${
+        glow ? 'border-signal-orange border-2 shadow-physical-orange' : ''
       } ${className}`}
     >
-      {glow && (
-        <div className="absolute -right-12 -top-12 w-32 h-32 bg-brand-blue/20 rounded-full blur-2xl pointer-events-none" />
-      )}
       {children}
     </div>
   );

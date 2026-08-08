@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Terminal } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 
 interface NavbarProps {
@@ -31,40 +31,43 @@ export const Navbar: React.FC<NavbarProps> = ({ onRegisterClick, activeSection }
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-300 ${
+      className={`sticky top-0 z-40 transition-all duration-200 border-b ${
         isScrolled
-          ? 'bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-2xl py-3'
-          : 'bg-transparent py-5'
+          ? 'bg-bone/95 backdrop-blur-xs border-stone-border shadow-physical-sm py-3'
+          : 'bg-bone border-stone-border py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo */}
-        <a href="#" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 rounded-xl bg-brand-gradient flex items-center justify-center shadow-lg shadow-brand-blue/30 group-hover:scale-105 transition-transform">
-            <Terminal className="w-5 h-5 text-white" />
+        {/* Typographic Brand Logo Lockup */}
+        <a href="#" className="flex items-center gap-2 group">
+          <div className="w-8 h-8 bg-ink text-bone flex items-center justify-center font-display font-extrabold text-sm border border-ink group-hover:bg-signal-orange group-hover:text-ink transition-colors">
+            M
           </div>
           <div>
-            <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white group-hover:text-cyan-400 transition-colors">
-              HACKMATRIX <span className="text-cyan-400 font-mono text-sm">1.0</span>
+            <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-ink uppercase">
+              HACK<span className="text-signal-orange">MATRIX</span>
+              <span className="font-mono text-xs font-bold text-graphite ml-1.5 align-top">
+                ■ 1.0
+              </span>
             </span>
-            <span className="block text-[10px] text-gray-400 font-mono tracking-widest uppercase">
+            <span className="block text-[10px] text-graphite font-mono tracking-widest uppercase">
               VIIT AI & DS
             </span>
           </div>
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-1 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 backdrop-blur-md">
+        <nav className="hidden lg:flex items-center gap-1 border border-stone-border bg-stone/40 p-1">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             return (
               <a
                 key={link.name}
                 href={link.href}
-                className={`px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
+                className={`px-3.5 py-1.5 text-xs font-mono font-bold uppercase transition-all duration-200 ${
                   isActive
-                    ? 'bg-brand-blue text-white shadow-md shadow-brand-blue/30 font-semibold'
-                    : 'text-gray-300 hover:text-white hover:bg-white/5'
+                    ? 'bg-ink text-bone shadow-xs font-bold'
+                    : 'text-graphite hover:text-ink hover:bg-bone'
                 }`}
               >
                 {link.name}
@@ -76,14 +79,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onRegisterClick, activeSection }
         {/* Primary CTA */}
         <div className="hidden sm:block">
           <Button variant="primary" size="sm" onClick={onRegisterClick}>
-            REGISTER NOW
+            REGISTER NOW →
           </Button>
         </div>
 
         {/* Mobile Menu Trigger */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-lg bg-white/5 text-gray-300 hover:text-white hover:bg-white/10"
+          className="lg:hidden p-2 rounded-sm bg-stone text-ink border border-stone-border hover:bg-bone"
           aria-label="Toggle Navigation Menu"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -92,14 +95,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onRegisterClick, activeSection }
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-surface-card border-b border-white/10 px-4 py-6 shadow-2xl space-y-4">
+        <div className="lg:hidden bg-bone border-b-2 border-ink px-4 py-6 shadow-physical space-y-4">
           <nav className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2.5 text-base font-medium rounded-lg text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
+                className="px-4 py-2.5 text-sm font-mono font-bold uppercase text-ink hover:bg-stone transition-colors border-b border-stone-border"
               >
                 {link.name}
               </a>
@@ -115,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onRegisterClick, activeSection }
                 onRegisterClick();
               }}
             >
-              REGISTER NOW
+              REGISTER NOW →
             </Button>
           </div>
         </div>
